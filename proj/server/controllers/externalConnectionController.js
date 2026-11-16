@@ -46,9 +46,11 @@ const getExternalConnections = async (req, res) => {
         const pool = await poolPromise;
         // Удаляем просроченные подключения
         await pool.request().query('DELETE FROM ExternalConnections WHERE AccessEnd IS NOT NULL AND AccessEnd < GETDATE()');
-        // Получаем актуальные подключения
-        const result = await pool.request()
-            .query(`SELECT * FROM ExternalConnections ORDER BY AccessStart DESC OFFSET ${offset} ROWS FETCH NEXT ${limit} ROWS ONLY`);
+        // Получаем актуальные подключения (all=true — без пагинации)
+        const query = req.query.all === 'true'
+            ? 'SELECT * FROM ExternalConnections ORDER BY AccessStart DESC'
+            : `SELECT * FROM ExternalConnections ORDER BY AccessStart DESC OFFSET ${offset} ROWS FETCH NEXT ${limit} ROWS ONLY`;
+        const result = await pool.request().query(query);
         const totalResult = await pool.request().query('SELECT COUNT(*) as count FROM ExternalConnections');
         res.json({ data: result.recordset, total: totalResult.recordset[0].count });
     } catch (error) {

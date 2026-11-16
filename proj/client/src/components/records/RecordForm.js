@@ -142,7 +142,7 @@ const RecordForm = ({
 
         const fetchConnections = async () => {
             try {
-                const res = await axios.get(`${API_BASE_URL}/api/external-connections`, {
+                const res = await axios.get(`${API_BASE_URL}/api/external-connections?all=true`, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
                 setExternalConnections(res.data.data || res.data);
