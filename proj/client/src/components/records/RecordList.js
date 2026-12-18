@@ -573,7 +573,7 @@ const RecordList = () => {
 
                     {/* Пагинация */}
                     {processedRecords.length > recordsPerPage && (
-                        <div className="d-flex justify-content-center mt-3">
+                        <div className="sticky-pagination">
                             <Pagination>
                                 <Pagination.First onClick={() => paginate(1)} disabled={currentPage === 1} />
                                 <Pagination.Prev onClick={() => paginate(currentPage - 1)} disabled={currentPage === 1} />

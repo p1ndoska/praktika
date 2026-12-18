@@ -7,8 +7,8 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
   }
 
   return (
-    <nav>
-      <ul className="pagination justify-content-center">
+    <nav className="sticky-pagination" aria-label="Навигация по страницам">
+      <ul className="pagination">
         <li className={`page-item${currentPage === 1 ? ' disabled' : ''}`}>
           <button className="page-link" onClick={() => onPageChange(1)} disabled={currentPage === 1}>&laquo;</button>
         </li>
